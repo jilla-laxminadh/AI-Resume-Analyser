@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Resume Analyzer</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AI Resume Analyzer</h1>
+
+    <p>Analyze your resume using Machine Learning</p>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <label>Upload Resume (PDF)</label>
+
+        <input type="file"
+               name="resume"
+               accept=".pdf"
+               required>
+
+        <label>Job Description</label>
+
+        <textarea name="job_description"
+                  placeholder="Enter job description..."
+                  required></textarea>
+
+        <button type="submit">Analyze Resume</button>
+
+    </form>
+
+    {% if message %}
+        <h3>{{ message }}</h3>
+    {% endif %}
+
+    {% if score is not none %}
+
+        <div class="result">
+
+            <h2>Resume Match Score</h2>
+
+            <h1>{{ score }}%</h1>
+
+            <div class="progress-container">
+    <div class="progress-bar"></div>
+</div>
+
+        </div>
+
+        <!-- Extracted Skills -->
+        <div class="result-section">
+
+            <h2>Extracted Skills</h2>
+
+            {% if extracted_skills %}
+
+                <div class="skills">
+                    {% for skill in extracted_skills %}
+                        <span class="skill">
+                            {{ skill }}
+                        </span>
+                    {% endfor %}
+                </div>
+
+            {% else %}
+                <p>No skills found in resume.</p>
+            {% endif %}
+
+        </div>
+
+        <!-- Missing Skills -->
+        <div class="result-section">
+
+            <h2>Missing Skills</h2>
+
+            {% if missing_skills %}
+
+                <div class="skills">
+                    {% for skill in missing_skills %}
+                        <span class="missing">
+                            {{ skill }}
+                        </span>
+                    {% endfor %}
+                </div>
+
+            {% else %}
+                <p>No missing skills detected.</p>
+            {% endif %}
+
+        </div>
+
+        <!-- Suggestions -->
+        <div class="result-section">
+
+            <h2>Improvement Suggestions</h2>
+
+            {% if suggestions %}
+
+                <ul>
+                    {% for suggestion in suggestions %}
+                        <li>{{ suggestion }}</li>
+                    {% endfor %}
+                </ul>
+
+            {% endif %}
+
+<!-- Download PDF Button -->
+<a href="{{ url_for('download_report') }}">
+    <button type="button">Download PDF Report</button>
+</a>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>
